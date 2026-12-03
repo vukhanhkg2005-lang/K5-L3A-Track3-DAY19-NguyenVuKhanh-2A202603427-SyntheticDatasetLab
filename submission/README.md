@@ -1,8 +1,5 @@
 Họ và tên: Nguyễn Vũ Khanh
 Mã sinh viên: 2A202603427
-Tên nhóm: DemaCia
-Hình thức thực hiện: Cá nhân (1 người)
-Công khai AI coding assistant: Có sử dụng AI coding assistant để hỗ trợ viết mã Python, bổ sung kiểm thử và tổng hợp báo cáo; mọi số liệu đều được chạy kiểm chứng offline từ log gốc.
 
 # Lab 19 · Environment & Dataset Xếp lịch Phòng học
 
