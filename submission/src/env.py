@@ -84,11 +84,14 @@ class ClassroomSchedulingEnv:
         difficulty: str = "medium",
         task_id: str | None = None,
         version: str | None = None,
+        extra_allowed_slots: int = 0,
     ) -> Task:
         """Deterministically generate a classroom scheduling task from (seed, difficulty).
 
         version='v1' preserves the exact original generator used for data/tasks.jsonl.
         version='v2' samples open_slots and allowed_slots once per room/session.
+        extra_allowed_slots > 0 deterministically loosens each session's allowed_slots
+        without perturbing the base RNG stream.
         """
         if difficulty not in DIFFICULTY_CONFIGS:
             raise ValueError(f"Unknown difficulty {difficulty!r}. Choose from {list(DIFFICULTY_CONFIGS)}.")
@@ -125,6 +128,7 @@ class ClassroomSchedulingEnv:
             )
 
         max_room_cap = max(r.capacity for r in rooms)
+        extra_rng = random.Random(seed * 1009 + 7) if extra_allowed_slots > 0 else None
         sessions: list[Session] = []
         for i in range(cfg.num_sessions):
             session_id = f"S{i + 1}"
@@ -138,6 +142,10 @@ class ClassroomSchedulingEnv:
                 allowed_slots = tuple(s for s in slots if s in set(rng.sample(slots, k=allow_k)))
             else:
                 chosen_allow = set(rng.sample(slots, k=allow_k))
+                if extra_rng is not None and extra_allowed_slots > 0 and len(chosen_allow) < len(slots):
+                    remaining = [s for s in slots if s not in chosen_allow]
+                    add_k = min(extra_allowed_slots, len(remaining))
+                    chosen_allow.update(extra_rng.sample(remaining, k=add_k))
                 allowed_slots = tuple(s for s in slots if s in chosen_allow)
             sessions.append(
                 Session(

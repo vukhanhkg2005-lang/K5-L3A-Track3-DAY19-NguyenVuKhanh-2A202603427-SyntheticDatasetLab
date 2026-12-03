@@ -1,0 +1,386 @@
+{
+  "created_at": "2026-12-03T05:00:28Z",
+  "generator_version": "v2",
+  "control_config": "v2_hard (num_sessions=6, allowed_slots=2..3)",
+  "treatment_config": "v2_hard_relaxed (num_sessions=6, +1 allowed_slot capped at 4)",
+  "extra_allowed_slots": 1,
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "sampling_params": {
+    "provider": "openrouter",
+    "temperature": 0.7,
+    "max_tokens": 1024,
+    "reasoning_enabled": false
+  },
+  "pilot_seeds": [
+    4001,
+    4009
+  ],
+  "pilot_trials_per_task": 2,
+  "main_seeds": [
+    4010,
+    4017,
+    4020,
+    4027,
+    4028,
+    4033
+  ],
+  "main_trials_per_task": 3,
+  "rejected_candidates": [
+    {
+      "seed": 4000,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S1"
+    },
+    {
+      "seed": 4002,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S4"
+    },
+    {
+      "seed": 4003,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S1"
+    },
+    {
+      "seed": 4004,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S1"
+    },
+    {
+      "seed": 4005,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S2"
+    },
+    {
+      "seed": 4006,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S1"
+    },
+    {
+      "seed": 4007,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S2"
+    },
+    {
+      "seed": 4008,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S2"
+    },
+    {
+      "seed": 4011,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S2"
+    },
+    {
+      "seed": 4012,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S5"
+    },
+    {
+      "seed": 4013,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S4"
+    },
+    {
+      "seed": 4014,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S4"
+    },
+    {
+      "seed": 4015,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S2"
+    },
+    {
+      "seed": 4016,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S4"
+    },
+    {
+      "seed": 4018,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S2"
+    },
+    {
+      "seed": 4019,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S3"
+    },
+    {
+      "seed": 4021,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S2"
+    },
+    {
+      "seed": 4022,
+      "config": "v2_hard",
+      "reason": "UNSAT_BACKTRACK"
+    },
+    {
+      "seed": 4023,
+      "config": "v2_hard",
+      "reason": "UNSAT_BACKTRACK"
+    },
+    {
+      "seed": 4024,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S1"
+    },
+    {
+      "seed": 4025,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S5"
+    },
+    {
+      "seed": 4026,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S1"
+    },
+    {
+      "seed": 4029,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S3"
+    },
+    {
+      "seed": 4030,
+      "config": "v2_hard",
+      "reason": "UNSAT_BACKTRACK"
+    },
+    {
+      "seed": 4031,
+      "config": "v2_hard",
+      "reason": "UNSAT_BACKTRACK"
+    },
+    {
+      "seed": 4032,
+      "config": "v2_hard",
+      "reason": "UNSAT_EMPTY_DOMAIN:S1"
+    }
+  ],
+  "domain_summary": {
+    "pilot_v2_hard_4001": {
+      "per_session": {
+        "S1": 6,
+        "S2": 4,
+        "S3": 2,
+        "S4": 4,
+        "S5": 4,
+        "S6": 2
+      },
+      "total": 22,
+      "mean": 3.67,
+      "min": 2,
+      "max": 6
+    },
+    "pilot_v2_hard_relaxed_4001": {
+      "per_session": {
+        "S1": 7,
+        "S2": 6,
+        "S3": 3,
+        "S4": 5,
+        "S5": 5,
+        "S6": 3
+      },
+      "total": 29,
+      "mean": 4.83,
+      "min": 3,
+      "max": 7
+    },
+    "pilot_v2_hard_4009": {
+      "per_session": {
+        "S1": 2,
+        "S2": 2,
+        "S3": 3,
+        "S4": 3,
+        "S5": 6,
+        "S6": 3
+      },
+      "total": 19,
+      "mean": 3.17,
+      "min": 2,
+      "max": 6
+    },
+    "pilot_v2_hard_relaxed_4009": {
+      "per_session": {
+        "S1": 2,
+        "S2": 2,
+        "S3": 4,
+        "S4": 4,
+        "S5": 7,
+        "S6": 5
+      },
+      "total": 24,
+      "mean": 4.0,
+      "min": 2,
+      "max": 7
+    },
+    "main_v2_hard_4010": {
+      "per_session": {
+        "S1": 6,
+        "S2": 4,
+        "S3": 2,
+        "S4": 9,
+        "S5": 4,
+        "S6": 9
+      },
+      "total": 34,
+      "mean": 5.67,
+      "min": 2,
+      "max": 9
+    },
+    "main_v2_hard_relaxed_4010": {
+      "per_session": {
+        "S1": 9,
+        "S2": 6,
+        "S3": 3,
+        "S4": 12,
+        "S5": 6,
+        "S6": 12
+      },
+      "total": 48,
+      "mean": 8.0,
+      "min": 3,
+      "max": 12
+    },
+    "main_v2_hard_4017": {
+      "per_session": {
+        "S1": 5,
+        "S2": 4,
+        "S3": 2,
+        "S4": 2,
+        "S5": 3,
+        "S6": 2
+      },
+      "total": 18,
+      "mean": 3.0,
+      "min": 2,
+      "max": 5
+    },
+    "main_v2_hard_relaxed_4017": {
+      "per_session": {
+        "S1": 7,
+        "S2": 6,
+        "S3": 3,
+        "S4": 3,
+        "S5": 4,
+        "S6": 3
+      },
+      "total": 26,
+      "mean": 4.33,
+      "min": 3,
+      "max": 7
+    },
+    "main_v2_hard_4020": {
+      "per_session": {
+        "S1": 3,
+        "S2": 3,
+        "S3": 2,
+        "S4": 1,
+        "S5": 3,
+        "S6": 4
+      },
+      "total": 16,
+      "mean": 2.67,
+      "min": 1,
+      "max": 4
+    },
+    "main_v2_hard_relaxed_4020": {
+      "per_session": {
+        "S1": 5,
+        "S2": 4,
+        "S3": 4,
+        "S4": 2,
+        "S5": 5,
+        "S6": 4
+      },
+      "total": 24,
+      "mean": 4.0,
+      "min": 2,
+      "max": 5
+    },
+    "main_v2_hard_4027": {
+      "per_session": {
+        "S1": 3,
+        "S2": 5,
+        "S3": 3,
+        "S4": 7,
+        "S5": 3,
+        "S6": 3
+      },
+      "total": 24,
+      "mean": 4.0,
+      "min": 3,
+      "max": 7
+    },
+    "main_v2_hard_relaxed_4027": {
+      "per_session": {
+        "S1": 4,
+        "S2": 6,
+        "S3": 4,
+        "S4": 9,
+        "S5": 4,
+        "S6": 4
+      },
+      "total": 31,
+      "mean": 5.17,
+      "min": 4,
+      "max": 9
+    },
+    "main_v2_hard_4028": {
+      "per_session": {
+        "S1": 3,
+        "S2": 4,
+        "S3": 3,
+        "S4": 3,
+        "S5": 3,
+        "S6": 1
+      },
+      "total": 17,
+      "mean": 2.83,
+      "min": 1,
+      "max": 4
+    },
+    "main_v2_hard_relaxed_4028": {
+      "per_session": {
+        "S1": 5,
+        "S2": 4,
+        "S3": 6,
+        "S4": 5,
+        "S5": 5,
+        "S6": 1
+      },
+      "total": 26,
+      "mean": 4.33,
+      "min": 1,
+      "max": 6
+    },
+    "main_v2_hard_4033": {
+      "per_session": {
+        "S1": 2,
+        "S2": 5,
+        "S3": 7,
+        "S4": 2,
+        "S5": 5,
+        "S6": 3
+      },
+      "total": 24,
+      "mean": 4.0,
+      "min": 2,
+      "max": 7
+    },
+    "main_v2_hard_relaxed_4033": {
+      "per_session": {
+        "S1": 3,
+        "S2": 6,
+        "S3": 9,
+        "S4": 2,
+        "S5": 6,
+        "S6": 4
+      },
+      "total": 30,
+      "mean": 5.0,
+      "min": 2,
+      "max": 9
+    }
+  }
+}
