@@ -34,3 +34,6 @@ Mở [`guide/index.html`](guide/index.html) trong trình duyệt (chạy offline
 "hiểu thêm" có tương tác, công cụ, cách nộp, **24 tài liệu đọc thêm** và hỏi đáp.
 
 [![Guide tương tác LAB 19](assets/guide-preview.png)](guide/index.html)
+
+## Bài nộp
+- Bài làm cá nhân (Nguyễn Vũ Khanh · MSV `2A202603427`): [submission/README.md](submission/README.md)
